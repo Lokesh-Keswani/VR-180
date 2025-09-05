@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vr-180-converter
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: vr-storage
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 5
